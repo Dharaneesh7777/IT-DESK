@@ -93,7 +93,9 @@ pub struct DeleteResponse {
     pub id: String,
 }
 
-pub async fn health_check(State(pool): State<SqlitePool>) -> Result<Json<HealthResponse>, AppError> {
+pub async fn health_check(
+    State(pool): State<SqlitePool>,
+) -> Result<Json<HealthResponse>, AppError> {
     sqlx::query("SELECT 1").execute(&pool).await?;
 
     Ok(Json(HealthResponse {

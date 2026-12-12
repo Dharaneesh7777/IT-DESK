@@ -102,7 +102,9 @@ where
             &DecodingKey::from_secret(jwt_secret().as_bytes()),
             &Validation::default(),
         )
-        .map_err(|_| AppError::Unauthorized("Invalid or expired authentication token".to_string()))?;
+        .map_err(|_| {
+            AppError::Unauthorized("Invalid or expired authentication token".to_string())
+        })?;
 
         let claims = token_data.claims;
         Ok(AuthUser {
