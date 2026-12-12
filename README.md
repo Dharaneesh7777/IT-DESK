@@ -162,3 +162,12 @@ Base URL: `http://localhost:8080/api`
 - **Change `JWT_SECRET` in production**: Set a long, cryptographically random `JWT_SECRET` in `backend/.env` before deploying.
 - **Change seeded dev passwords**: Override `DEV_USER_PASSWORD` and `DEV_ADMIN_PASSWORD` in `.env` or disable dev seeding before production use.
 - **Server-side RBAC**: Frontend route guards are for UX only; all ticket ownership and admin permissions are strictly enforced in the Rust backend.
+
+---
+
+## Continuous Integration (GitHub Actions)
+
+Automated CI checks are configured in `.github/workflows/ci.yml` and run on every push to `main`, pull request targeting `main`, and manual `workflow_dispatch`:
+
+- **`backend-ci`**: Installs stable Rust (`rustfmt`, `clippy`), caches Cargo dependencies, and runs `cargo fmt --check`, `cargo check --locked`, `cargo test --locked`, and `cargo clippy --all-targets --locked -- -D warnings`.
+- **`frontend-ci`**: Sets up Node.js 22 with npm caching and runs `npm ci`, `npm run lint`, and `npm run build`.
